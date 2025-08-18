@@ -8,12 +8,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:cure_cart/main.dart';
+<<<<<<< HEAD
+import 'package:curecart/main.dart';
+=======
+import 'package:curecart/main.dart';
+>>>>>>> ae87ec0 (Initial commit)
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const CureCartApp());
+<<<<<<< HEAD
+  await tester.pumpWidget(const CureCartApp());
+=======
+    await tester.pumpWidget(const MyApp());
+>>>>>>> ae87ec0 (Initial commit)
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);
