@@ -29,9 +29,8 @@ A complete Android-based solution designed to simplify and automate pharmacy ope
 
 ## 📱 Screenshots
 
-<img width="1036" height="548" alt="Screenshot 2025-07-28 135047" src="https://github.com/user-attachments/assets/d2a7c5f2-89f0-406d-8f7f-a7986308c75e" />
-
-
+<img width="402" height="818" alt="Screenshot 2025-10-23 184028" src="https://github.com/user-attachments/assets/0f1e9802-4637-443f-9b5e-52370785a9a9" />
+<img width="387" height="747" alt="Screenshot 2025-09-16 191204" src="https://github.com/user-attachments/assets/a28eae89-fcd7-48f8-b5c3-b8a616a4935b" />
 
 ---
 
