@@ -26,8 +26,8 @@ class Order {
   final OrderStatus status;
   final String? doctorReview;
   final String? doctorRecommendation;
-  final DateTime createdAt;
-  final DateTime? updatedAt;
+  final String createdAt;
+  final String? updatedAt;
   final String? deliveryAddress;
   final String? paymentMethod;
 
@@ -56,91 +56,97 @@ class Order {
   factory Order.fromJson(Map<String, dynamic> json) {
     return Order(
       id: json['id'],
-      customerId: json['customerId'],
-      customerName: json['customerName'],
-      doctorId: json['doctorId'],
-      doctorName: json['doctorName'],
-      vendorId: json['vendorId'],
-      vendorName: json['vendorName'],
-      items: (json['items'] as List)
+      customerId: json['customer_id'],
+      customerName: json['customer_name'],
+      doctorId: json['doctor_id'],
+      doctorName: json['doctor_name'],
+      vendorId: json['vendor_id'],
+      vendorName: json['vendor_name'],
+      items: (json['order_items'] as List? ?? [])
           .map((item) => OrderItem.fromJson(item))
           .toList(),
-      subtotal: json['subtotal'].toDouble(),
-      tax: json['tax'].toDouble(),
-      deliveryFee: json['deliveryFee'].toDouble(),
-      total: json['total'].toDouble(),
+      subtotal: (json['subtotal'] as num).toDouble(),
+      tax: (json['tax'] as num).toDouble(),
+      deliveryFee: (json['delivery_fee'] as num).toDouble(),
+      total: (json['total'] as num).toDouble(),
       status: OrderStatus.values.firstWhere(
-        (e) => e.toString() == 'OrderStatus.${json['status']}',
+        (e) => e.toString() == 'OrderStatus.' + (json['status'] ?? 'pending'),
         orElse: () => OrderStatus.pending,
       ),
-      doctorReview: json['doctorReview'],
-      doctorRecommendation: json['doctorRecommendation'],
-      createdAt: DateTime.parse(json['createdAt']),
-      updatedAt: json['updatedAt'] != null
-          ? DateTime.parse(json['updatedAt'])
-          : null,
-      deliveryAddress: json['deliveryAddress'],
-      paymentMethod: json['paymentMethod'],
+      doctorReview: json['doctor_review'],
+      doctorRecommendation: json['doctor_recommendation'],
+      createdAt: json['created_at'] ?? '',
+      updatedAt: json['updated_at'],
+      deliveryAddress: json['delivery_address'],
+      paymentMethod: json['payment_method'],
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'customerId': customerId,
-      'customerName': customerName,
-      'doctorId': doctorId,
-      'doctorName': doctorName,
-      'vendorId': vendorId,
-      'vendorName': vendorName,
-      'items': items.map((item) => item.toJson()).toList(),
+      'customer_id': customerId,
+      'customer_name': customerName,
+      'doctor_id': doctorId,
+      'doctor_name': doctorName,
+      'vendor_id': vendorId,
+      'vendor_name': vendorName,
+      'order_items': items.map((item) => item.toJson()).toList(),
       'subtotal': subtotal,
       'tax': tax,
-      'deliveryFee': deliveryFee,
+      'delivery_fee': deliveryFee,
       'total': total,
       'status': status.toString().split('.').last,
-      'doctorReview': doctorReview,
-      'doctorRecommendation': doctorRecommendation,
-      'createdAt': createdAt.toIso8601String(),
-      'updatedAt': updatedAt?.toIso8601String(),
-      'deliveryAddress': deliveryAddress,
-      'paymentMethod': paymentMethod,
+      'doctor_review': doctorReview,
+      'doctor_recommendation': doctorRecommendation,
+      'created_at': createdAt,
+      'updated_at': updatedAt,
+      'delivery_address': deliveryAddress,
+      'payment_method': paymentMethod,
     };
   }
 }
 
 class OrderItem {
+  final String id;
   final String medicineId;
   final String medicineName;
   final double price;
   final int quantity;
   final double total;
+  final String createdAt;
 
   OrderItem({
+    required this.id,
     required this.medicineId,
     required this.medicineName,
     required this.price,
     required this.quantity,
     required this.total,
+    required this.createdAt,
   });
 
   factory OrderItem.fromJson(Map<String, dynamic> json) {
     return OrderItem(
-      medicineId: json['medicineId'],
-      medicineName: json['medicineName'],
-      price: json['price'].toDouble(),
+      id: json['id'] ?? '',
+      medicineId: json['medicine_id'],
+      medicineName: json['medicine_name'],
+      price: (json['price'] as num).toDouble(),
       quantity: json['quantity'],
-      total: json['total'].toDouble(),
+      total: (json['total'] as num).toDouble(),
+      createdAt: json['created_at'] ?? '',
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      'medicineId': medicineId,
-      'medicineName': medicineName,
+      'id': id,
+      'medicine_id': medicineId,
+      'medicine_name': medicineName,
       'price': price,
       'quantity': quantity,
       'total': total,
+      'created_at': createdAt,
     };
   }
 }

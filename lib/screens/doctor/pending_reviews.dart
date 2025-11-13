@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../models/order_model.dart';
-import '../../models/medicine_model.dart';
 
 class PendingReviewsScreen extends StatefulWidget {
   const PendingReviewsScreen({super.key});
@@ -18,6 +17,7 @@ class _PendingReviewsScreenState extends State<PendingReviewsScreen> {
       customerName: 'John Doe',
       items: [
         OrderItem(
+          id: 'oi1',
           medicineId: '4',
           medicineName: 'Antibiotics',
           price: 200.0,
@@ -30,7 +30,7 @@ class _PendingReviewsScreenState extends State<PendingReviewsScreen> {
       deliveryFee: 40.0,
       total: 250.0,
       status: OrderStatus.awaitingDoctorReview,
-      createdAt: DateTime.now().subtract(const Duration(hours: 5)),
+          createdAt: DateTime.now().subtract(const Duration(hours: 5)).toIso8601String(),
       deliveryAddress: '123 Main St, City',
       paymentMethod: 'Cash on Delivery',
     ),
@@ -40,6 +40,7 @@ class _PendingReviewsScreenState extends State<PendingReviewsScreen> {
       customerName: 'Jane Smith',
       items: [
         OrderItem(
+          id: 'oi2',
           medicineId: '5',
           medicineName: 'Insulin',
           price: 500.0,
@@ -59,7 +60,7 @@ class _PendingReviewsScreenState extends State<PendingReviewsScreen> {
       deliveryFee: 40.0,
       total: 880.0,
       status: OrderStatus.awaitingDoctorReview,
-      createdAt: DateTime.now().subtract(const Duration(days: 1)),
+          createdAt: DateTime.now().subtract(const Duration(days: 1)).toIso8601String(),
       deliveryAddress: '456 Oak St, City',
       paymentMethod: 'Credit Card',
     ),
@@ -177,7 +178,7 @@ class _PendingReviewsScreenState extends State<PendingReviewsScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Requested on ${_formatDate(order.createdAt)}',
+                  'Requested on ${_formatDate(DateTime.parse(order.createdAt))}',
                   style: TextStyle(
                     fontSize: 14,
                     color: Colors.grey.shade600,

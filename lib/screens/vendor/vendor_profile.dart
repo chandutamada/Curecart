@@ -379,7 +379,10 @@ class _VendorProfileScreenState extends State<VendorProfileScreen> {
             onPressed: () {
               // In a real app, this would clear the user session and navigate to login screen
               Navigator.pop(context);
-              // Navigate to login screen
+              Navigator.of(context).pushNamedAndRemoveUntil(
+                '/login',
+                (route) => false,
+              );
             },
             style: TextButton.styleFrom(foregroundColor: Colors.red),
             child: const Text('Logout'),

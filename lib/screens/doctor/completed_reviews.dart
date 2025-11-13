@@ -21,6 +21,7 @@ class _CompletedReviewsScreenState extends State<CompletedReviewsScreen> with Si
       doctorName: 'Dr. Smith',
       items: [
         OrderItem(
+          id: 'oi1',
           medicineId: '1',
           medicineName: 'Paracetamol',
           price: 50.0,
@@ -42,8 +43,8 @@ class _CompletedReviewsScreenState extends State<CompletedReviewsScreen> with Si
       status: OrderStatus.doctorApproved,
       doctorReview: 'Patient has mild fever and cold symptoms.',
       doctorRecommendation: 'Take Paracetamol every 6 hours and Vitamin C daily.',
-      createdAt: DateTime.now().subtract(const Duration(days: 5)),
-      updatedAt: DateTime.now().subtract(const Duration(days: 4)),
+          createdAt: DateTime.now().subtract(const Duration(days: 5)).toIso8601String(),
+          updatedAt: DateTime.now().subtract(const Duration(days: 4)).toIso8601String(),
       deliveryAddress: '123 Main St, City',
       paymentMethod: 'Credit Card',
     ),
@@ -55,6 +56,7 @@ class _CompletedReviewsScreenState extends State<CompletedReviewsScreen> with Si
       doctorName: 'Dr. Smith',
       items: [
         OrderItem(
+          id: 'oi2',
           medicineId: '3',
           medicineName: 'Antibiotics',
           price: 350.0,
@@ -69,8 +71,8 @@ class _CompletedReviewsScreenState extends State<CompletedReviewsScreen> with Si
       status: OrderStatus.doctorRejected,
       doctorReview: 'Patient requires in-person consultation before antibiotics can be prescribed.',
       doctorRecommendation: 'Please visit a clinic for proper diagnosis.',
-      createdAt: DateTime.now().subtract(const Duration(days: 3)),
-      updatedAt: DateTime.now().subtract(const Duration(days: 2)),
+          createdAt: DateTime.now().subtract(const Duration(days: 3)).toIso8601String(),
+          updatedAt: DateTime.now().subtract(const Duration(days: 2)).toIso8601String(),
       deliveryAddress: '456 Oak St, City',
       paymentMethod: 'UPI',
     ),
@@ -229,7 +231,7 @@ class _CompletedReviewsScreenState extends State<CompletedReviewsScreen> with Si
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Reviewed on ${_formatDate(order.updatedAt ?? order.createdAt)}',
+                  'Reviewed on ${_formatDate(DateTime.parse((order.updatedAt ?? order.createdAt)))}',
                   style: TextStyle(
                     fontSize: 14,
                     color: Colors.grey.shade600,

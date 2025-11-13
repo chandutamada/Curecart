@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../services/api_service.dart';
 import '../home_screen.dart';
 import '../../models/user_model.dart';
 
@@ -29,25 +30,31 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
-  void _register() {
-    if (_formKey.currentState!.validate()) {
-      setState(() {
-        _isLoading = true;
-      });
-      
-      // Simulate registration process
-      Future.delayed(const Duration(seconds: 2), () {
-        setState(() {
-          _isLoading = false;
-        });
-        
-        // Navigate to appropriate dashboard based on role
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(
-            builder: (context) => HomeScreen(userRole: _selectedRole),
-          ),
-        );
-      });
+  Future<void> _register() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() { _isLoading = true; });
+
+    final body = {
+      'name': _nameController.text.trim(),
+      'email': _emailController.text.trim(),
+      'password': _passwordController.text,
+      'role': _selectedRole.toString().split('.').last,
+      'phone_number': _phoneController.text.trim(),
+    };
+
+    final res = await ApiService.register(body);
+    if (!mounted) return;
+    setState(() { _isLoading = false; });
+
+    if (res['success'] == true) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Registration successful. Please login.')),
+      );
+      Navigator.of(context).pop();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(res['message']?.toString() ?? 'Registration failed')),
+      );
     }
   }
 

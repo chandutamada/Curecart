@@ -17,6 +17,7 @@ class _NewOrdersScreenState extends State<NewOrdersScreen> {
       customerName: 'John Doe',
       items: [
         OrderItem(
+          id: 'oi1',
           medicineId: 'med101',
           medicineName: 'Paracetamol 500mg',
           price: 5.99,
@@ -36,7 +37,7 @@ class _NewOrdersScreenState extends State<NewOrdersScreen> {
       deliveryFee: 3.99,
       total: 30.92,
       status: OrderStatus.awaitingVendorConfirmation,
-      createdAt: DateTime.now().subtract(const Duration(hours: 2)),
+          createdAt: DateTime.now().subtract(const Duration(hours: 2)).toIso8601String(),
       deliveryAddress: '123 Main St, Anytown, AT 12345',
       paymentMethod: 'Credit Card',
     ),
@@ -48,6 +49,7 @@ class _NewOrdersScreenState extends State<NewOrdersScreen> {
       doctorName: 'Dr. Robert Johnson',
       items: [
         OrderItem(
+          id: 'oi2',
           medicineId: 'med201',
           medicineName: 'Insulin 100IU/ml',
           price: 45.99,
@@ -62,7 +64,7 @@ class _NewOrdersScreenState extends State<NewOrdersScreen> {
       status: OrderStatus.doctorApproved,
       doctorReview: 'Approved for patient with diabetes.',
       doctorRecommendation: 'Take as prescribed.',
-      createdAt: DateTime.now().subtract(const Duration(hours: 5)),
+          createdAt: DateTime.now().subtract(const Duration(hours: 5)).toIso8601String(),
       deliveryAddress: '456 Oak Ave, Somewhere, SW 67890',
       paymentMethod: 'PayPal',
     ),
@@ -107,7 +109,7 @@ class _NewOrdersScreenState extends State<NewOrdersScreen> {
             ),
             const SizedBox(height: 8),
             Text('Customer: ${order.customerName}'),
-            Text('Date: ${_formatDate(order.createdAt)}'),
+            Text('Date: ${_formatDate(DateTime.parse(order.createdAt))}'),
             if (order.doctorName != null)
               Text('Doctor: ${order.doctorName}'),
             const Divider(),

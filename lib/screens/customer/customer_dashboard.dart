@@ -3,6 +3,8 @@ import 'medicine_list.dart';
 import 'cart_screen.dart';
 import 'orders_screen.dart';
 import 'profile_screen.dart';
+import 'search_screen.dart';
+import 'notifications_screen.dart';
 
 class CustomerDashboard extends StatefulWidget {
   const CustomerDashboard({super.key});
@@ -44,13 +46,19 @@ class _CustomerDashboardState extends State<CustomerDashboard> {
           IconButton(
             icon: const Icon(Icons.search, color: Color(0xFF1E8C4E)),
             onPressed: () {
-              // TODO: Implement search functionality
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const SearchScreen()),
+              );
             },
           ),
           IconButton(
             icon: const Icon(Icons.notifications_outlined, color: Color(0xFF1E8C4E)),
             onPressed: () {
-              // TODO: Implement notifications
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const NotificationsScreen()),
+              );
             },
           ),
         ],

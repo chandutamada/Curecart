@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../home_screen.dart';
 import 'register_screen.dart';
 import '../../models/user_model.dart';
+import '../../services/api_service.dart';
+import '../../providers/auth_provider.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -24,25 +27,28 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _login() {
-    if (_formKey.currentState!.validate()) {
-      setState(() {
-        _isLoading = true;
-      });
-      
-      // Simulate login process
-      Future.delayed(const Duration(seconds: 2), () {
-        setState(() {
-          _isLoading = false;
-        });
-        
-        // Navigate to appropriate dashboard based on role
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(
-            builder: (context) => HomeScreen(userRole: _selectedRole),
-          ),
-        );
-      });
+  Future<void> _login() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() { _isLoading = true; });
+
+    final result = await ApiService.login(
+      _emailController.text.trim(),
+      _passwordController.text,
+    );
+
+    if (!mounted) return;
+    setState(() { _isLoading = false; });
+
+    if (result['success'] == true) {
+      final auth = Provider.of<AuthProvider>(context, listen: false);
+      await auth.setUser(result['user'] as Map<String, dynamic>, result['token'] as String);
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => HomeScreen(userRole: _selectedRole)),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(result['message']?.toString() ?? 'Login failed')),
+      );
     }
   }
 

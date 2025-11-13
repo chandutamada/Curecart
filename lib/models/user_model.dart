@@ -8,6 +8,9 @@ class User {
   final String? phoneNumber;
   final String? address;
   final String? profileImage;
+  final bool isActive;
+  final String? createdAt;
+  final String? updatedAt;
 
   User({
     required this.id,
@@ -17,6 +20,9 @@ class User {
     this.phoneNumber,
     this.address,
     this.profileImage,
+    this.isActive = true,
+    this.createdAt,
+    this.updatedAt,
   });
 
   factory User.fromJson(Map<String, dynamic> json) {
@@ -28,9 +34,12 @@ class User {
         (e) => e.toString() == 'UserRole.${json['role']}',
         orElse: () => UserRole.customer,
       ),
-      phoneNumber: json['phoneNumber'],
+      phoneNumber: json['phone_number'],
       address: json['address'],
-      profileImage: json['profileImage'],
+      profileImage: json['profile_image'],
+      isActive: json['is_active'] ?? true,
+      createdAt: json['created_at'] ?? '',
+      updatedAt: json['updated_at'] ?? '',
     );
   }
 
@@ -40,9 +49,12 @@ class User {
       'name': name,
       'email': email,
       'role': role.toString().split('.').last,
-      'phoneNumber': phoneNumber,
+      'phone_number': phoneNumber,
       'address': address,
-      'profileImage': profileImage,
+      'profile_image': profileImage,
+      'is_active': isActive,
+      'created_at': createdAt,
+      'updated_at': updatedAt,
     };
   }
 }

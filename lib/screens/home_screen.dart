@@ -25,8 +25,6 @@ class _HomeScreenState extends State<HomeScreen> {
         return const DoctorDashboard();
       case UserRole.vendor:
         return const VendorDashboard();
-      default:
-        return const CustomerDashboard();
     }
   }
 }

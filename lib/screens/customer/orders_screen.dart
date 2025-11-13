@@ -19,6 +19,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> with Single
       customerName: 'John Doe',
       items: [
         OrderItem(
+          id: 'oi1',
           medicineId: '1',
           medicineName: 'Paracetamol',
           price: 50.0,
@@ -38,7 +39,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> with Single
       deliveryFee: 40.0,
       total: 271.0,
       status: OrderStatus.delivered,
-      createdAt: DateTime.now().subtract(const Duration(days: 5)),
+          createdAt: DateTime.now().subtract(const Duration(days: 5)).toIso8601String(),
       deliveryAddress: '123 Main St, City',
       paymentMethod: 'Credit Card',
     ),
@@ -48,6 +49,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> with Single
       customerName: 'John Doe',
       items: [
         OrderItem(
+          id: 'oi2',
           medicineId: '3',
           medicineName: 'First Aid Kit',
           price: 350.0,
@@ -60,7 +62,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> with Single
       deliveryFee: 40.0,
       total: 407.5,
       status: OrderStatus.shipped,
-      createdAt: DateTime.now().subtract(const Duration(days: 2)),
+          createdAt: DateTime.now().subtract(const Duration(days: 2)).toIso8601String(),
       deliveryAddress: '123 Main St, City',
       paymentMethod: 'UPI',
     ),
@@ -70,6 +72,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> with Single
       customerName: 'John Doe',
       items: [
         OrderItem(
+          id: 'oi3',
           medicineId: '4',
           medicineName: 'Antibiotics',
           price: 200.0,
@@ -82,7 +85,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> with Single
       deliveryFee: 40.0,
       total: 250.0,
       status: OrderStatus.awaitingDoctorReview,
-      createdAt: DateTime.now().subtract(const Duration(hours: 5)),
+          createdAt: DateTime.now().subtract(const Duration(hours: 5)).toIso8601String(),
       deliveryAddress: '123 Main St, City',
       paymentMethod: 'Cash on Delivery',
     ),
@@ -223,7 +226,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> with Single
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Ordered on ${_formatDate(order.createdAt)}',
+                  'Ordered on ${_formatDate(DateTime.parse(order.createdAt))}',
                   style: TextStyle(
                     fontSize: 14,
                     color: Colors.grey.shade600,
@@ -284,7 +287,13 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> with Single
                 ),
                 ElevatedButton(
                   onPressed: () {
-                    // TODO: Navigate to order details
+                    // Show order details (for now just show a message)
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('Order #${order.id} details coming soon!'),
+                        backgroundColor: const Color(0xFF1E8C4E),
+                      ),
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,

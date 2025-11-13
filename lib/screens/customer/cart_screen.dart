@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../models/medicine_model.dart';
+import '../../models/cart_model.dart';
+import 'checkout_screen.dart';
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
@@ -22,6 +24,7 @@ class _CartScreenState extends State<CartScreen> {
         vendorName: 'MedPlus',
         stockQuantity: 100,
         requiresPrescription: false,
+        isActive: true,
       ),
       quantity: 2,
     ),
@@ -36,13 +39,14 @@ class _CartScreenState extends State<CartScreen> {
         vendorName: 'MedPlus',
         stockQuantity: 50,
         requiresPrescription: false,
+        isActive: true,
       ),
       quantity: 1,
     ),
   ];
 
   double get _subtotal => _cartItems.fold(
-      0, (sum, item) => sum + (item.medicine.price * item.quantity));
+      0, (sum, item) => sum + ((item.medicine?.price ?? 0) * item.quantity));
 
   double get _tax => _subtotal * 0.05; // 5% tax
   double get _deliveryFee => 40.0; // Fixed delivery fee
@@ -187,7 +191,7 @@ class _CartScreenState extends State<CartScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    item.medicine.name,
+                    item.medicine?.name ?? '-',
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -195,7 +199,7 @@ class _CartScreenState extends State<CartScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '₹${item.medicine.price.toStringAsFixed(2)}',
+                    '₹${(item.medicine?.price ?? 0).toStringAsFixed(2)}',
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -368,7 +372,15 @@ class _CartScreenState extends State<CartScreen> {
           ),
           ElevatedButton(
             onPressed: () {
-              // TODO: Implement checkout functionality
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => CheckoutScreen(
+                    cartItems: _cartItems,
+                    total: _total,
+                  ),
+                ),
+              );
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF1E8C4E),
@@ -386,12 +398,4 @@ class _CartScreenState extends State<CartScreen> {
   }
 }
 
-class CartItem {
-  final Medicine medicine;
-  int quantity;
-
-  CartItem({
-    required this.medicine,
-    required this.quantity,
-  });
-}
+// CartItem class is now defined in models/cart_model.dart

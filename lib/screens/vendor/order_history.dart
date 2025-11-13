@@ -19,6 +19,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> with SingleTick
       customerName: 'Michael Brown',
       items: [
         OrderItem(
+          id: 'oi1',
           medicineId: 'med301',
           medicineName: 'Vitamin D3 1000IU',
           price: 8.99,
@@ -31,7 +32,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> with SingleTick
       deliveryFee: 3.99,
       total: 33.66,
       status: OrderStatus.processing,
-      createdAt: DateTime.now().subtract(const Duration(days: 1)),
+          createdAt: DateTime.now().subtract(const Duration(days: 1)).toIso8601String(),
       deliveryAddress: '789 Pine St, Somewhere, SW 67890',
       paymentMethod: 'Credit Card',
     ),
@@ -44,6 +45,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> with SingleTick
       customerName: 'Emily Wilson',
       items: [
         OrderItem(
+          id: 'oi2',
           medicineId: 'med102',
           medicineName: 'Amoxicillin 250mg',
           price: 12.50,
@@ -63,8 +65,8 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> with SingleTick
       deliveryFee: 3.99,
       total: 30.92,
       status: OrderStatus.shipped,
-      createdAt: DateTime.now().subtract(const Duration(days: 2)),
-      updatedAt: DateTime.now().subtract(const Duration(days: 1)),
+          createdAt: DateTime.now().subtract(const Duration(days: 2)).toIso8601String(),
+          updatedAt: DateTime.now().subtract(const Duration(days: 1)).toIso8601String(),
       deliveryAddress: '101 Elm St, Anytown, AT 12345',
       paymentMethod: 'Debit Card',
     ),
@@ -79,6 +81,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> with SingleTick
       doctorName: 'Dr. Sarah Lee',
       items: [
         OrderItem(
+          id: 'oi3',
           medicineId: 'med201',
           medicineName: 'Insulin 100IU/ml',
           price: 45.99,
@@ -93,8 +96,8 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> with SingleTick
       status: OrderStatus.delivered,
       doctorReview: 'Approved for patient with type 1 diabetes.',
       doctorRecommendation: 'Take as prescribed by physician.',
-      createdAt: DateTime.now().subtract(const Duration(days: 7)),
-      updatedAt: DateTime.now().subtract(const Duration(days: 5)),
+          createdAt: DateTime.now().subtract(const Duration(days: 7)).toIso8601String(),
+          updatedAt: DateTime.now().subtract(const Duration(days: 5)).toIso8601String(),
       deliveryAddress: '202 Maple Ave, Somewhere, SW 67890',
       paymentMethod: 'Credit Card',
     ),
@@ -107,6 +110,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> with SingleTick
       customerName: 'Lisa Thompson',
       items: [
         OrderItem(
+          id: 'oi4',
           medicineId: 'med301',
           medicineName: 'Vitamin D3 1000IU',
           price: 8.99,
@@ -119,8 +123,8 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> with SingleTick
       deliveryFee: 3.99,
       total: 13.88,
       status: OrderStatus.cancelled,
-      createdAt: DateTime.now().subtract(const Duration(days: 10)),
-      updatedAt: DateTime.now().subtract(const Duration(days: 9)),
+          createdAt: DateTime.now().subtract(const Duration(days: 10)).toIso8601String(),
+          updatedAt: DateTime.now().subtract(const Duration(days: 9)).toIso8601String(),
       deliveryAddress: '303 Oak St, Anytown, AT 12345',
       paymentMethod: 'PayPal',
     ),
@@ -207,9 +211,9 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> with SingleTick
             ),
             const SizedBox(height: 8),
             Text('Customer: ${order.customerName}'),
-            Text('Date: ${_formatDate(order.createdAt)}'),
+            Text('Date: ${_formatDate(DateTime.parse(order.createdAt))}'),
             if (order.updatedAt != null)
-              Text('Updated: ${_formatDate(order.updatedAt!)}'),
+              Text('Updated: ${_formatDate(DateTime.parse(order.updatedAt!))}'),
             if (order.doctorName != null)
               Text('Doctor: ${order.doctorName}'),
             const Divider(),

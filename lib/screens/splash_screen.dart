@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'home_screen.dart';
-import '../models/user_model.dart';
+import 'auth/login_screen.dart';
+import '../services/api_service.dart';
+import 'customer/onboarding_screen.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -18,80 +20,21 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _navigateToHome() async {
-    await Future.delayed(const Duration(seconds: 3));
+    final ok = await ApiService.health();
+    await Future.delayed(const Duration(milliseconds: 600));
     if (!mounted) return;
 
-    // You'll need to determine the actual userRole here
-    UserRole currentUserRole = UserRole.customer; // Example: Replace with actual logic
-
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (context) => HomeScreen(userRole: currentUserRole)),
+      MaterialPageRoute(
+        builder: (context) => ok ? const OnboardingScreen() : const LoginScreen(),
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF40E0D0), // Turquoise background color
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // Logo
-            Container(
-              width: 150,
-              height: 150,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  // Green cross
-                  Icon(
-                    Icons.add,
-                    size: 80,
-                    color: const Color(0xFF1E8C4E),
-                  ),
-                  // Pill icon positioned to the right of the cross
-                  Positioned(
-                    right: 35,
-                    bottom: 55,
-                    child: Container(
-                      width: 30,
-                      height: 15,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF1E8C4E),
-                        borderRadius: BorderRadius.circular(7.5),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 20),
-            // App name
-            const Text(
-              'CureCart',
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF1E8C4E),
-              ),
-            ),
-            const SizedBox(height: 40),
-            // Stethoscope image
-            SizedBox(
-              width: 200,
-              height: 100,
-              child: CustomPaint(
-                painter: StethoscopePainter(),
-              ),
-            ),
-          ],
-        ),
-      ),
+      body: SplashBody(),
     );
   }
 }
@@ -144,4 +87,67 @@ class StethoscopePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class SplashBody extends StatelessWidget {
+  const SplashBody({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
+      decoration: const BoxDecoration(
+        gradient: RadialGradient(
+          center: Alignment(0.5, 0.5),
+          radius: 0.9,
+          colors: [Color(0xFF48DAD3), Color(0xFF38C7C1)],
+        ),
+      ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          // Drop shadow behind the card to mimic the screenshot depth
+          Positioned(
+            bottom: MediaQuery.of(context).size.height * 0.36,
+            child: Container(
+              width: 240,
+              height: 50,
+              decoration: const BoxDecoration(
+                boxShadow: [
+                  BoxShadow(
+                    color: Color(0x40000000),
+                    blurRadius: 40,
+                    spreadRadius: 5,
+                    offset: Offset(0, 20),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          // White rounded square card with the SVG logo inside
+          Container(
+            width: 220,
+            height: 220,
+            decoration: BoxDecoration(
+              color: const Color(0xFF48DAD3),
+              borderRadius: BorderRadius.circular(36),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x33000000),
+                  blurRadius: 20,
+                  offset: Offset(0, 14),
+                ),
+              ],
+            ),
+            padding: const EdgeInsets.all(20),
+            child: SvgPicture.asset(
+              'assets/images/logo.svg',
+              fit: BoxFit.contain,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

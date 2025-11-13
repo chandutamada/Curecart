@@ -81,7 +81,13 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
           // Edit profile button
           OutlinedButton(
             onPressed: () {
-              // TODO: Navigate to edit profile screen
+              // Show edit profile (for now just show a message)
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Edit profile feature coming soon!'),
+                  backgroundColor: Color(0xFF1E8C4E),
+                ),
+              );
             },
             style: OutlinedButton.styleFrom(
               side: const BorderSide(color: Colors.white),
@@ -108,7 +114,12 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
             title: 'Personal Information',
             subtitle: 'View and edit your personal details',
             onTap: () {
-              // TODO: Navigate to personal information screen
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Personal information feature coming soon!'),
+                  backgroundColor: Color(0xFF1E8C4E),
+                ),
+              );
             },
           ),
           _buildOptionCard(
@@ -116,7 +127,12 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
             title: 'Delivery Addresses',
             subtitle: 'Manage your delivery addresses',
             onTap: () {
-              // TODO: Navigate to addresses screen
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Delivery addresses feature coming soon!'),
+                  backgroundColor: Color(0xFF1E8C4E),
+                ),
+              );
             },
           ),
           _buildOptionCard(
@@ -124,7 +140,12 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
             title: 'Payment Methods',
             subtitle: 'Manage your payment methods',
             onTap: () {
-              // TODO: Navigate to payment methods screen
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Payment methods feature coming soon!'),
+                  backgroundColor: Color(0xFF1E8C4E),
+                ),
+              );
             },
           ),
           _buildOptionCard(
@@ -132,7 +153,12 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
             title: 'Medical Records',
             subtitle: 'View and manage your medical records',
             onTap: () {
-              // TODO: Navigate to medical records screen
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Medical records feature coming soon!'),
+                  backgroundColor: Color(0xFF1E8C4E),
+                ),
+              );
             },
           ),
           _buildOptionCard(
@@ -140,7 +166,12 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
             title: 'Notifications',
             subtitle: 'Manage your notification preferences',
             onTap: () {
-              // TODO: Navigate to notifications screen
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Notification preferences feature coming soon!'),
+                  backgroundColor: Color(0xFF1E8C4E),
+                ),
+              );
             },
           ),
           _buildOptionCard(
@@ -148,7 +179,12 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
             title: 'Help & Support',
             subtitle: 'Get help and contact support',
             onTap: () {
-              // TODO: Navigate to help & support screen
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Help & support feature coming soon!'),
+                  backgroundColor: Color(0xFF1E8C4E),
+                ),
+              );
             },
           ),
           _buildOptionCard(
@@ -156,7 +192,29 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
             title: 'About',
             subtitle: 'Learn more about CureCart',
             onTap: () {
-              // TODO: Navigate to about screen
+              showDialog(
+                context: context,
+                builder: (context) => AlertDialog(
+                  title: const Text('About CureCart'),
+                  content: const Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('CureCart v1.0.0'),
+                      SizedBox(height: 8),
+                      Text('Your trusted medical supply platform'),
+                      SizedBox(height: 8),
+                      Text('Connecting patients, doctors, and vendors for seamless healthcare delivery.'),
+                    ],
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('OK'),
+                    ),
+                  ],
+                ),
+              );
             },
           ),
           const SizedBox(height: 16),
@@ -165,7 +223,30 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
             width: double.infinity,
             child: ElevatedButton(
               onPressed: () {
-                // TODO: Implement logout functionality
+                showDialog(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    title: const Text('Logout'),
+                    content: const Text('Are you sure you want to logout?'),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('Cancel'),
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.pop(context); // Close dialog
+                          Navigator.of(context).pushNamedAndRemoveUntil(
+                            '/login',
+                            (route) => false,
+                          );
+                        },
+                        style: TextButton.styleFrom(foregroundColor: Colors.red),
+                        child: const Text('Logout'),
+                      ),
+                    ],
+                  ),
+                );
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.red.shade50,
